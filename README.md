@@ -16,8 +16,27 @@ Windows-first、本地优先的 AI 角色扮演桌面工作台。角色卡、世
 - **首次启动**：开屏动画播完后强制弹出新手引导，必须显式选择「简洁 / 详细」才放行。
 - **模型接入**：新增 Anthropic Messages API 与 Google Gemini，密钥头与端点按 provider 分派。
 
+## 界面
+
+都是真机截图（Electron 1400×900，DPR 2），跑在隔离的测试档案上，不碰你的真实数据。
+
+| 主聊天 | 状态面板 |
+| --- | --- |
+| ![主聊天](docs/shots/02-chat.png) | ![状态面板](docs/shots/04-state.png) |
+| **世界书** | **角色卡编辑器** |
+| ![世界书](docs/shots/03-worldbook.png) | ![角色卡编辑器](docs/shots/05-character-editor.png) |
+| **设置 · 模型** | **设置 · 提示词** |
+| ![设置模型](docs/shots/06-settings-models.png) | ![设置提示词](docs/shots/07-settings-prompts.png) |
+| **工坊** | **蒸馏 · 配置** |
+| ![工坊](docs/shots/08-workshop.png) | ![蒸馏配置](docs/shots/09-distill-config.png) |
+| **蒸馏 · 运行中** | **蒸馏 · 结果** |
+| ![蒸馏运行](docs/shots/10-distill-running.png) | ![蒸馏结果](docs/shots/11-distill-result.png) |
+
+![新手引导](docs/shots/01-onboarding.png)
+
 ## 目录
 
+- [界面](#界面)
 - [功能](#功能)
 - [快速开始](#快速开始)
 - [模型接入](#模型接入)
@@ -185,9 +204,13 @@ E:\awe
 ├─ build/
 │  ├─ icon.png           # 512×512 应用图标
 │  └─ icon.ico           # 多尺寸 Windows 图标
-├─ docs/screenshot.png   # README 与验收截图
+├─ docs/
+│  ├─ shots/             # 11 张真机功能截图（README 画廊）
+│  └─ screenshot.png     # 主界面封面图
 ├─ tools/
 │  ├─ install-native.mjs # 优先安装 better-sqlite3 Electron 预编译包
+│  ├─ mock-model.mjs     # 本地假模型（OpenAI 兼容），供截图与离线自测
+│  ├─ shots.mjs          # CDP 自动化：种数据 → 点页面 → 截图
 │  └─ make-icon.py       # 可重复生成 PNG / ICO 图标
 ├─ public/icon.png       # 浏览器预览 favicon
 ├─ index.html            # CSP、字体与挂载点
@@ -388,7 +411,7 @@ npm run dev:web
 - 蒸馏模型调用：`electron/character-distill.ts` 的 `callModel()` 是唯一出口，内部 `streamCompletion()` 复用 `model-adapter`，与聊天共用同一套 Ollama / OpenAI / Anthropic / Gemini 解析。
 - 大文本策略：单任务上限 100 万字；块长由 `charsPerChunk(numCtx)` 决定，切点优先落在 `第X章` / `###` / `---` 等章节边界，跨块用 `roster` 累积人名与别名（下一块提示词里带上已知名字，指同一人必须沿用原名），最后再合并一次。
 
-截图：`docs/screenshot.png`（Electron 1400×900，DPR 1.5；5 条消息 + 固定状态面板）。
+截图：`docs/shots/`（11 张，Electron 1400×900 @DPR 2）。生成方式是真机自动化：`electron . --remote-debugging-port=9261 --user-data-dir=<临时目录>` 起一个隔离档案，`tools/mock-model.mjs` 提供本地假模型，`tools/shots.mjs` 通过 CDP 种数据、点页面、截图——所以图里的聊天和蒸馏结果都是真跑出来的。
 
 ## License
 
