@@ -1,6 +1,6 @@
 # Loom 织梦
 
-Windows-first、本地优先的 AI 角色扮演桌面工作台。角色卡、世界书、对话、状态和记忆全部写入本机 SQLite；模型请求由 Electron 主进程发起，API Key 使用系统 `safeStorage` 加密，渲染进程永远拿不到明文。
+Windows-first、本地优先的 AI 角色扮演桌面工作台。角色卡、世界书、对话、状态和记忆全部写入本机 SQLite；模型请求由 Electron 主进程发起，API Key 使用系统 `safeStorage` 加密。
 
 ![Loom 织梦主界面](docs/screenshot.png)
 
@@ -18,7 +18,7 @@ Windows-first、本地优先的 AI 角色扮演桌面工作台。角色卡、世
 
 ## 界面
 
-都是真机截图（Electron 1400×900，DPR 2），跑在隔离的测试档案上，不碰你的真实数据。
+
 
 | 主聊天 | 状态面板 |
 | --- | --- |
