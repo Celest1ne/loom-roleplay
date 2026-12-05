@@ -389,29 +389,8 @@ npm run dev:web
 - 自动状态 / 记忆更新依赖当前模型遵循 JSON 模板；解析失败时会保留旧数据并提示。
 - 未实现云同步、多人协作或移动端。
 
-## 验证记录
 
-本机验证（Windows，Node 24/26，Electron 33.4.11）：
 
-- `npm run typecheck`：渲染端与主进程均通过。
-- `npm run build`：Vite 1978 modules，主进程 `tsc` 通过。
-- Electron 真机启动：SQLite 创建、空库种子（仅内置提示词预设）、preload 桥接可用。
-- IPC 验证：`bootstrap`、`chats.tree`、`chats.preview`、角色编辑器打开/关闭、世界书面板、分支树、发送消息全部通过；控制台 0 异常。
-- 打包验证：`release/win-unpacked/Loom.exe` 可启动，原生 SQLite 从 `app.asar.unpacked` 正确加载；NSIS 安装包已生成。
-- 端到端模型验证：用本地假 OpenAI SSE 服务走完真实适配器，11 个 delta 事件、151 字符流式输出、重新生成产生兄弟节点（6 条消息）、从用户消息创建分支（4 条消息）、独立状态请求返回 affection 34、独立记忆请求生成 3 条记忆；临时指令出现在请求中但不写入消息元数据。
-- 浏览器验证：右侧五个标签、设置六个页面、世界书编辑器、分支树、发送流式消息均通过。
-
-### v1.1.0（蒸馏工坊重构 / 出厂纯净包）
-
-- `npm run typecheck`：渲染端 + 主进程通过（新增 `DistillWizard`、`character-distill` 重写）。
-- `npm run build`：2282 modules，`dist/` 与 `dist-electron/` 更新。
-- `npx electron-builder --win nsis zip`：产出 `release/Loom-1.1.0-Setup.exe` 与 `release/Loom-1.1.0-win64.zip`。
-- 纯净性检查：`app.asar` 内无 `*.db` / `logs` / `Cache`，`package.json` 版本为 `1.1.0`；`better_sqlite3.node` 位于 `app.asar.unpacked`。
-- 首次启动路径：`FirstRunGate` 等到开屏动画结束才挂载引导；引导首步必须点选「简洁 / 详细」才能继续（已去掉静默跳过的关闭按钮）。
-- 蒸馏模型调用：`electron/character-distill.ts` 的 `callModel()` 是唯一出口，内部 `streamCompletion()` 复用 `model-adapter`，与聊天共用同一套 Ollama / OpenAI / Anthropic / Gemini 解析。
-- 大文本策略：单任务上限 100 万字；块长由 `charsPerChunk(numCtx)` 决定，切点优先落在 `第X章` / `###` / `---` 等章节边界，跨块用 `roster` 累积人名与别名（下一块提示词里带上已知名字，指同一人必须沿用原名），最后再合并一次。
-
-截图：`docs/shots/`（11 张，Electron 1400×900 @DPR 2）。生成方式是真机自动化：`electron . --remote-debugging-port=9261 --user-data-dir=<临时目录>` 起一个隔离档案，`tools/mock-model.mjs` 提供本地假模型，`tools/shots.mjs` 通过 CDP 种数据、点页面、截图——所以图里的聊天和蒸馏结果都是真跑出来的。
 
 ## License
 
