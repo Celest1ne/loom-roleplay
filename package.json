@@ -1,0 +1,55 @@
+{
+  "name": "loom-roleplay",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Loom 织梦 — 本地优先的沉浸式 AI 角色扮演桌面应用",
+  "author": "Loom Studio",
+  "license": "MIT",
+  "main": "dist-electron/electron/main.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "npm run build:electron && concurrently -k -n VITE,ELECTRON -c cyan,magenta \"vite --port 5173 --strictPort\" \"wait-on tcp:5173 && cross-env VITE_DEV_SERVER_URL=http://localhost:5173 electron .\"",
+    "dev:web": "vite --port 5173 --strictPort",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build:renderer": "vite build",
+    "build": "npm run typecheck && npm run build:renderer && npm run build:electron",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.electron.json --noEmit",
+    "test:adapter": "npm run build:electron && node tools/adapter-selftest.mjs",
+    "start": "electron .",
+    "postinstall": "node tools/install-native.mjs",
+    "dist:win": "npm run build && electron-builder --win nsis zip",
+    "dist:win:zip": "npm run build && electron-builder --win zip",
+    "dist:dir": "npm run build && electron-builder --dir",
+    "preview": "vite preview --port 4173 --strictPort"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.8.1"
+  },
+  "devDependencies": {
+    "@tanstack/react-virtual": "^3.11.2",
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^22.10.5",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "clsx": "^2.1.1",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "dompurify": "^3.5.1",
+    "electron": "^33.3.1",
+    "electron-builder": "^25.1.8",
+    "framer-motion": "^11.18.2",
+    "lucide-react": "^0.469.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-markdown": "^9.1.0",
+    "rehype-raw": "^7.0.0",
+    "remark-gfm": "^4.0.1",
+    "typescript": "^5.7.3",
+    "vite": "^5.4.14",
+    "wait-on": "^8.0.1",
+    "zustand": "^5.0.3"
+  }
+}

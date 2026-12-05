@@ -1,0 +1,23 @@
+node_modules/
+dist/
+dist-electron/
+release/
+.npm-cache/
+.electron-cache/
+.eb-cache/
+install.log
+*.log
+.DS_Store
+Thumbs.db
+
+# 本地工具产物
+.dsh-vision-router/
+
+# 只在本机使用的交接文档与旧样式备份
+docs/upgrade-plan.md
+tools/legacy-css/
+
+# 运行时数据（数据库 / 头像 / 导出）
+*.db
+*.db-journal
+*.db-wal

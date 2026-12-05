@@ -1,0 +1,75 @@
+appId: com.loom.roleplay
+productName: Loom
+copyright: Copyright © 2026 Loom Studio
+# Package from the Electron copy installed in node_modules so `--dir` works
+# offline instead of downloading a runtime into the user profile.
+electronDist: node_modules/electron/dist
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+  # Explicitly include the native binary; electron-builder cannot discover it
+  # from production dependencies alone when the module ships a prebuilt addon.
+  - node_modules/better-sqlite3/build/Release/*.node
+  # 出厂纯净：任何本地运行数据都不允许进包。
+  - "!**/*.db"
+  - "!**/*.db-journal"
+  - "!**/*.db-wal"
+  - "!**/logs/**"
+  - "!**/Cache/**"
+  - "!**/.vite/**"
+asar: true
+# The packaged build is unsigned, so the exe carries no asar integrity hash and
+# Electron skips that check; the app itself is plain source, nothing secret.
+asarUnpack:
+  - "**/*.node"
+# postinstall already rebuilds better-sqlite3 for Electron. Rebuilding again while
+# packaging requires Python + MSVC on the build machine, so only copy the binary.
+npmRebuild: false
+extraResources:
+  - from: build
+    to: build
+    filter:
+      - "**/*"
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: zip
+      arch:
+        - x64
+  icon: build/icon.ico
+  # ${arch} expands to x64; deliverables keep the win64 suffix used in the README.
+  artifactName: "${productName}-${version}-win64.${ext}"
+  requestedExecutionLevel: asInvoker
+  # The project ships unsigned. Avoid requiring the Windows symlink privilege
+  # when electron-builder extracts its winCodeSign helper tools.
+  signAndEditExecutable: false
+nsis:
+  artifactName: "${productName}-${version}-Setup.${ext}"
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Loom 织梦
+  uninstallDisplayName: Loom 织梦
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
+  deleteAppDataOnUninstall: false
+mac:
+  target:
+    - dmg
+  category: public.app-category.entertainment
+  icon: build/icon.icns
+linux:
+  target:
+    - AppImage
+  category: Utility
+  icon: build/icon.png

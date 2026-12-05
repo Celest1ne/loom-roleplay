@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>蒸馏工坊 · 仪表盘（真实样式还原）</title>
+<link rel="stylesheet" href="../../src/theme.css">
+<link rel="stylesheet" href="../../src/polish.css">
+<style>
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--bg-base); padding: 20px; }
+  .frame { width: 1060px; margin: 0 auto; border-radius: 18px; border: 1px solid var(--border-subtle); background: var(--bg-elevated); padding: 18px; }
+</style>
+</head>
+<body>
+  <div class="frame">
+    <section class="dw">
+      <div class="dw-dash">
+        <header class="dw-bar">
+          <button class="dw-back" aria-label="回到配置">←</button>
+          <span class="dw-live is-live"></span>
+          <div class="dw-bar-title">
+            <b>寒蝉鸣泣之时_第一卷.txt</b>
+            <small>186,240 字 · 42 块 · DeepSeek V3</small>
+          </div>
+          <span class="dw-tag">提炼中</span>
+          <div class="dw-ring">
+            <svg width="44" height="44" viewBox="0 0 44 44">
+              <circle cx="22" cy="22" r="17" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="3"></circle>
+              <circle cx="22" cy="22" r="17" fill="none" stroke="url(#rg)" stroke-width="3" stroke-linecap="round"
+                      stroke-dasharray="106.8" stroke-dashoffset="34" style="transform:rotate(-90deg);transform-origin:50% 50%"></circle>
+              <defs>
+                <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="var(--accent-color)"></stop>
+                  <stop offset="100%" stop-color="var(--violet)"></stop>
+                </linearGradient>
+              </defs>
+            </svg>
+            <span>68%</span>
+          </div>
+        </header>
+
+        <div class="dw-pipe">
+          <div class="dw-node is-done"><span class="dw-node-dot">✓</span><span class="dw-node-text"><b>预处理</b><small>完成</small></span></div>
+          <span class="dw-wire is-flow"></span>
+          <div class="dw-node is-done"><span class="dw-node-dot">✓</span><span class="dw-node-text"><b>翻译</b><small>完成</small></span></div>
+          <span class="dw-wire is-flow"></span>
+          <div class="dw-node is-active"><span class="dw-node-dot">⟳</span><span class="dw-node-text"><b>角色提炼</b><small>29/42 块</small></span></div>
+          <span class="dw-wire"></span>
+          <div class="dw-node"><span class="dw-node-dot">4</span><span class="dw-node-text"><b>生成卡片</b><small>等待</small></span></div>
+        </div>
+
+        <div class="dw-split">
+          <section class="dw-left">
+            <div class="dw-tabs">
+              <button class="dw-tab is-on">实时日志</button>
+              <button class="dw-tab">原文</button>
+              <button class="dw-tab">分块 29/42</button>
+            </div>
+            <div class="dw-term">
+              <div class="dw-line is-info"><span class="dw-line-t">13:07:01</span><span class="dw-line-x">载入《寒蝉鸣泣之时_第一卷.txt》：186,240 字，按上下文切成 42 块（每块约 4,434 字）</span></div>
+              <div class="dw-line is-success"><span class="dw-line-t">13:07:03</span><span class="dw-line-x">预处理完成：42 块 / 186,240 字</span></div>
+              <div class="dw-line is-info"><span class="dw-line-t">13:07:04</span><span class="dw-line-x">使用 [DeepSeek V3] 正在提炼第 28/42 块…</span></div>
+              <div class="dw-line is-info"><span class="dw-line-t">13:07:12</span><span class="dw-line-x">使用 [DeepSeek V3] 正在提炼第 29/42 块…</span></div>
+              <div class="dw-line is-success"><span class="dw-line-t">13:07:19</span><span class="dw-line-x">第 29 块抽到 3 人 · 名册合并「前原圭一」</span></div>
+              <div class="dw-line is-warn"><span class="dw-line-t">13:07:21</span><span class="dw-line-x">别名合并：蕾娜 / 礼奈 → 龙宫礼奈</span></div>
+              <div class="dw-line is-info"><span class="dw-line-t">13:07:26</span><span class="dw-line-x">使用 [DeepSeek V3] 正在提炼第 30/42 块…</span></div>
+            </div>
+          </section>
+
+          <section class="dw-right">
+            <div class="dw-right-head"><b>角色卡</b><span>5 / 6 张就绪</span></div>
+            <div class="dw-wall">
+              <div class="dw-card is-ready is-selected">
+                <span class="dw-card-who"><span class="dw-card-avatar">前</span><span class="dw-card-name"><b>前原圭一</b><small>圭一 / K</small></span><span class="dw-card-check is-on">✓</span></span>
+                <span class="dw-card-summary">刚搬到雏见泽的转学生，嘴上不饶人，遇到怪事却最先把大家护在身后。</span>
+                <span class="dw-card-quote">「这种事，交给我就行了。」</span>
+                <span class="dw-card-foot"><span class="dw-card-state">出现 12 次</span></span>
+              </div>
+              <div class="dw-card is-ready">
+                <span class="dw-card-who"><span class="dw-card-avatar">龙</span><span class="dw-card-name"><b>龙宫礼奈</b><small>礼奈 / 蕾娜</small></span><span class="dw-card-check"></span></span>
+                <span class="dw-card-summary">同班同学，温柔但藏着锋利的直觉，擅长在沉默里听出谎话。</span>
+                <span class="dw-card-quote">「你刚才……犹豫了吧？」</span>
+                <span class="dw-card-foot"><span class="dw-card-state">出现 9 次</span></span>
+              </div>
+              <div class="dw-card is-ready">
+                <span class="dw-card-who"><span class="dw-card-avatar">园</span><span class="dw-card-name"><b>园崎魅音</b></span><span class="dw-card-check"></span></span>
+                <span class="dw-card-summary">社团部长，声音大、爱恶作剧，却是最在意村子规矩的人。</span>
+                <span class="dw-card-quote">「规矩就是规矩哦。」</span>
+                <span class="dw-card-foot"><span class="dw-card-state">出现 8 次</span></span>
+              </div>
+              <div class="dw-card is-ready">
+                <span class="dw-card-who"><span class="dw-card-avatar">园</span><span class="dw-card-name"><b>园崎诗音</b></span><span class="dw-card-check"></span></span>
+                <span class="dw-card-summary">魅音的双胞胎姐姐，礼貌到疏离，对圭一保持着奇怪的观察。</span>
+                <span class="dw-card-quote">「初次见面，请多指教。」</span>
+                <span class="dw-card-foot"><span class="dw-card-state">出现 7 次</span></span>
+              </div>
+              <div class="dw-card">
+                <span class="dw-card-who"><span class="dw-card-avatar">⟳</span><span class="dw-card-name"><b>北条沙都子</b></span></span>
+                <span class="dw-card-summary">正在从原文里整理这个人…</span>
+                <span class="dw-card-foot"><span class="dw-card-state">正在写卡片…</span></span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <footer class="dw-actionbar">
+          <span class="dw-count">正在提炼第 29/42 块</span>
+          <span class="dw-spacer"></span>
+          <button class="dw-btn is-ghost">取消任务</button>
+        </footer>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
